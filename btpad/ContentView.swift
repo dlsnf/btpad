@@ -2,20 +2,26 @@
 //  ContentView.swift
 //  btpad
 //
-//  Created by ssi on 7/29/26.
-//
 
 import SwiftUI
 
 struct ContentView: View {
+    @State private var settings = TrackpadSettings()
+
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        #if os(iOS)
+        ConnectionView(mouse: BLEHIDMouse.shared, settings: settings)
+        #else
+        VStack(spacing: 16) {
+            Text("btpad")
+                .font(.largeTitle.bold())
+            Text("이 앱은 iPhone에서만 실행합니다.\nMac에서는 앱을 실행하지 마세요.\n시스템 설정 → Bluetooth 에서 “btpad”에 연결하세요.")
+                .multilineTextAlignment(.center)
+                .foregroundStyle(.secondary)
         }
-        .padding()
+        .padding(28)
+        .frame(minWidth: 360, minHeight: 220)
+        #endif
     }
 }
 
